@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="吃饭排版工具：同人本封面生成器（与内页一体导出）。">
+<meta name="description" content="排版工具：同人本封面生成器（与内页一体导出）。">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>吃饭排版工具 · 封面</title>
+<title>排版工具 · 封面</title>
 <style>
 :root{
   --bg:#DCDAD6; --panel:#EDECE9; --stage:#CFCDC8; --ink:#151312; --mut:#6B6663;
@@ -189,7 +189,7 @@ html.embed body{background:transparent}
 </style>
 <header class="top">
   <div class="brand">
-    <h1>吃饭<span>排版</span>工具</h1>
+    <h1>排版<span>工具</span></h1>
   </div>
   <div class="readout" id="readout" aria-live="polite"></div>
   <div class="actions">
@@ -769,7 +769,7 @@ function readout(){
 
 /* ================= layers ================= */
 const cur=()=>layers.find(l=>l.id===sel)||null;
-/* 吃饭排版：已移除强制 © 声明 */
+/* 排版工具：已移除强制 © 声明 */
 const gray=v=>{const h=Math.round(clamp(v,0,100)*2.55).toString(16).padStart(2,'0');return '#'+h+h+h;};
 function clampCredit(l,g){ /* no-op */ }
 function ensureCredit(){
@@ -1419,7 +1419,7 @@ async function exportAs(kind){
     }
     const {c,wmm,hmm,useDpi,g}=pack;
     const nf=(g.by.flapF?1:0)+(g.by.flapB?1:0);
-    const tag=`chifan_cover_${book.size}_${book.spine?'spine'+g.S.toFixed(1)+'mm':'nospine'}${nf?'_flap'+g.FW+'x'+nf:''}_${useDpi}dpi`;
+    const tag=`fanmadetool_cover_${book.size}_${book.spine?'spine'+g.S.toFixed(1)+'mm':'nospine'}${nf?'_flap'+g.FW+'x'+nf:''}_${useDpi}dpi`;
     if(kind==='png'){
       let b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw new Error('blob');
       b=await pngWithDpi(b,useDpi);await saveFile(tag+'.png',b);
@@ -1469,7 +1469,7 @@ function sample(){
   ensureCredit();sel=null;
 }
 
-/* ===== 吃饭排版：跨页共享 + 封面持久化 ===== */
+/* ===== 排版工具：跨页共享 + 封面持久化 ===== */
 const CHIFAN_META='chifan-meta-v1';
 const CHIFAN_COVER_SNAP='chifan-cover-snap-v1';
 const COVER_IDB='chifan-cover-full-v1',COVER_STORE='kv';

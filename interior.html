@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="吃饭排版工具：同人本内页排版器（与封面一体导出）。">
+<meta name="description" content="排版工具：同人本内页排版器（与封面一体导出）。">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>吃饭排版工具 · 内页</title>
+<title>排版工具 · 内页</title>
 <style>
 :root{
   --bg:#E7E5DF; --panel:#F3F2ED; --stage:#D9D7CF; --ink:#14151A; --mut:#62646E;
@@ -426,7 +426,7 @@ html.embed .grid{flex:1;min-height:0;grid-template-columns:300px minmax(0,1fr) 2
 
 <header class="top">
   <div class="brand">
-    <h1>吃饭<span>排版</span>工具</h1>
+    <h1>排版<span>工具</span></h1>
   </div>
   <div class="readout" id="readout" aria-live="polite"></div>
   <div class="actions">
@@ -871,7 +871,7 @@ const PT=25.4/72, PXMM=96/25.4;
 const SIZES={A5:[148,210],B5:[176,250],A6:[105,148],B6:[125,176],SQ15:[150,150],SQ12:[120,120],A4:[210,297],A4L:[297,210]};
 const LSKEY='chifan-interior-v1';
 
-/* ===== 吃饭排版：跨页共享 ===== */
+/* ===== 排版工具：跨页共享 ===== */
 const CHIFAN_META='chifan-meta-v1';
 const CHIFAN_COVER_SNAP='chifan-cover-snap-v1';
 function chifanLoadMeta(){try{return JSON.parse(localStorage.getItem(CHIFAN_META)||'{}')||{};}catch(_){return {};}}
@@ -3592,7 +3592,7 @@ async function exportBookPdfFromUi(){
     const blob=doc.output('blob');
     const a=document.createElement('a');
     const url=URL.createObjectURL(blob);
-    const name=(S.tTitle||'chifan').replace(/[\\/:*?"<>|]+/g,'_').slice(0,40)||'chifan';
+    const name=(S.tTitle||'fanmadetool').replace(/[\\/:*?"<>|]+/g,'_').slice(0,40)||'fanmadetool';
     a.href=url;a.download=name+'.pdf';
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),4000);
@@ -3826,7 +3826,7 @@ async function exportSettingsBackup(){
     const blob=new Blob([JSON.stringify(pack,null,2)],{type:'application/json'});
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);
-    a.download='chifan-settings-'+(S.tTitle||'backup').replace(/[\\/:*?"<>|]+/g,'_').slice(0,32)+'.json';
+    a.download='fanmadetool-settings-'+(S.tTitle||'backup').replace(/[\\/:*?"<>|]+/g,'_').slice(0,32)+'.json';
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
     toast('已导出设置备份（换浏览器/网址后可导入恢复）',4200);
@@ -3835,7 +3835,7 @@ async function exportSettingsBackup(){
 async function importSettingsBackup(file){
   try{
     const pack=JSON.parse(await file.text());
-    if(!pack||typeof pack!=='object'||!pack.S)throw new Error('不是有效的吃饭排版备份');
+    if(!pack||typeof pack!=='object'||!pack.S)throw new Error('不是有效的排版工具备份');
     S=Object.assign({},DEF,pack.S);
     S.headRule=false;
     ['layT1','layT2','layT3','layT4','layT5','layT6','cNoteOn','ftOn','sumOn','layAuto','coverEnds'].forEach(k=>{if(typeof S[k]!=='boolean')S[k]=k==='layAuto'||k==='coverEnds'?true:!!S[k];});

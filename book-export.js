@@ -1,4 +1,4 @@
-/* 吃饭排版工具 · 整本导出（封面 + 内页） */
+/* 排版工具 · 整本导出（封面 + 内页） */
 (function (global) {
   'use strict';
 
@@ -10,7 +10,7 @@
   function toast(msg, ms) {
     if (global.__chifanCover && global.__chifanCover.toast) return global.__chifanCover.toast(msg, ms);
     if (global.__chifanInterior && global.__chifanInterior.toast) return global.__chifanInterior.toast(msg, ms);
-    console.log('[吃饭排版]', msg);
+    console.log('[排版工具]', msg);
   }
 
   function loadMeta() {
@@ -271,7 +271,7 @@
       + '.bar{position:fixed;left:0;right:0;top:0;z-index:2;display:flex;gap:12px;align-items:center;padding:8px 12px;'
       + 'background:#323639;color:#fff;font:13px/1.4 sans-serif}'
       + '.bar a{color:#9cdcfe}iframe{position:fixed;left:0;right:0;top:40px;bottom:0;width:100%;height:calc(100% - 40px);border:0;background:#525659}</style></head><body>'
-      + '<div class="bar"><span>整本 PDF 预览</span><a href="' + url + '" download="chifan-book.pdf">下载 PDF</a>'
+      + '<div class="bar"><span>整本 PDF 预览</span><a href="' + url + '" download="fanmadetool-book.pdf">下载 PDF</a>'
       + '<a href="' + url + '" target="_blank" rel="noopener">新标签打开</a></div>'
       + '<iframe title="PDF" src="' + url + '"></iframe></body></html>';
     try {
@@ -291,7 +291,7 @@
           // 弹窗被拦时仍提供下载
           try {
             const a = document.createElement('a');
-            a.href = url; a.download = 'chifan-book.pdf'; a.rel = 'noopener';
+            a.href = url; a.download = 'fanmadetool-book.pdf'; a.rel = 'noopener';
             document.body.appendChild(a); a.click(); a.remove();
             opened = true;
           } catch (_) {}
@@ -322,13 +322,13 @@
   async function runExport(kind, dpi, includeBack, opts) {
     opts = opts || {};
     const { all, W, H, size } = await collectBookCanvases(dpi, includeBack);
-    const slug = (loadMeta().tTitle || 'chifan').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40);
+    const slug = (loadMeta().tTitle || 'fanmadetool').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 40);
 
     if (kind === 'pdf') {
       const blob = await buildPdf(all, W, H);
       const previewed = opts.preview !== false ? openPdfPreview(blob, opts.previewWin) : false;
       if (opts.download !== false) {
-        await saveFile('chifan_book_' + slug + '_' + size + '.pdf', blob);
+        await saveFile('fanmadetool_book_' + slug + '_' + size + '.pdf', blob);
       }
       return { n: all.length, previewed, blob };
     }
@@ -337,7 +337,7 @@
       zip.file(p.name + '.png', await canvasToPngBlob(p.canvas));
     }
     const blob = await zip.generateAsync({ type: 'blob' });
-    await saveFile('chifan_book_' + slug + '_' + size + '_png.zip', blob);
+    await saveFile('fanmadetool_book_' + slug + '_' + size + '_png.zip', blob);
     return { n: all.length, previewed: false, blob };
   }
 
